@@ -48,6 +48,16 @@
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
+
+    /* Tweet Composer Colors */
+    --tweet-bg: #000000;
+    --tweet-border: #2f3336;
+    --tweet-text: #e7e9ea;
+    --tweet-user-name: #e7e9ea;
+    --tweet-user-handle: #71767b;
+    --tweet-avatar-bg: #2f3336;
+    --tweet-avatar-color: #e7e9ea;
+    --tweet-x-logo: #71767b;
 }
 
 /* Reset */
@@ -825,8 +835,8 @@ body {
 
 /* Tweet Composer Card */
 .tweet-card {
-    background-color: #000000;
-    border: 1px solid #2f3336;
+    background-color: var(--tweet-bg);
+    border: 1px solid var(--tweet-border);
     border-radius: 16px;
     padding: 1.25rem;
     display: flex;
@@ -844,8 +854,8 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #2f3336;
-    color: #e7e9ea;
+    background-color: var(--tweet-avatar-bg);
+    color: var(--tweet-avatar-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -860,27 +870,27 @@ body {
 
 .tweet-user-name {
     font-weight: 700;
-    color: #e7e9ea;
+    color: var(--tweet-user-name);
     font-size: 0.95rem;
     line-height: 1.2;
 }
 
 .tweet-user-handle {
-    color: #71767b;
+    color: var(--tweet-user-handle);
     font-size: 0.85rem;
 }
 
 .tweet-x-logo {
     width: 22px;
     height: 22px;
-    color: #71767b;
+    color: var(--tweet-x-logo);
 }
 
 .tweet-card-body textarea {
     width: 100%;
     background: transparent;
     border: none;
-    color: #e7e9ea;
+    color: var(--tweet-text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 1.1rem;
     resize: none;
@@ -889,7 +899,7 @@ body {
 }
 
 .tweet-card-body textarea::placeholder {
-    color: #71767b;
+    color: var(--tweet-user-handle);
 }
 
 .tweet-card-footer {
@@ -897,7 +907,7 @@ body {
     justify-content: flex-end;
     align-items: center;
     gap: 0.75rem;
-    border-top: 1px solid #2f3336;
+    border-top: 1px solid var(--tweet-border);
     padding-top: 0.75rem;
 }
 
@@ -1041,3 +1051,149 @@ body {
         font-size: 0.8rem;
     }
 }
+
+/* Theme Toggle Button Styles */
+.theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.theme-toggle-btn .sun-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.theme-toggle-btn .moon-icon {
+    display: none;
+    width: 20px;
+    height: 20px;
+}
+
+body.light-theme .theme-toggle-btn .sun-icon {
+    display: none;
+}
+
+body.light-theme .theme-toggle-btn .moon-icon {
+    display: block;
+}
+
+/* Light Theme Variables Overrides */
+body.light-theme {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e2e8f0;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-hover: rgba(15, 23, 42, 0.15);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-glow: rgba(37, 99, 235, 0.15);
+    
+    --color-feature-bg: rgba(16, 185, 129, 0.08);
+    --color-feature-border: rgba(16, 185, 129, 0.2);
+    
+    --color-issue-bg: rgba(239, 68, 68, 0.08);
+    --color-issue-border: rgba(239, 68, 68, 0.2);
+    
+    --color-breaking-bg: rgba(245, 158, 11, 0.08);
+    --color-breaking-border: rgba(245, 158, 11, 0.2);
+    
+    --color-deprecation-bg: rgba(217, 70, 239, 0.08);
+    --color-deprecation-border: rgba(217, 70, 239, 0.2);
+    
+    --color-general-bg: rgba(99, 102, 241, 0.08);
+    --color-general-border: rgba(99, 102, 241, 0.2);
+    
+    /* Light Tweet Composer Colors */
+    --tweet-bg: #ffffff;
+    --tweet-border: #cfd9de;
+    --tweet-text: #0f1419;
+    --tweet-user-name: #0f1419;
+    --tweet-user-handle: #536471;
+    --tweet-avatar-bg: #eff3f4;
+    --tweet-avatar-color: #536471;
+    --tweet-x-logo: #0f1419;
+}
+
+body.light-theme .bg-glow {
+    opacity: 0.05;
+}
+
+body.light-theme .chip:hover {
+    background: rgba(15, 23, 42, 0.04);
+}
+
+body.light-theme .search-box input:focus {
+    background-color: rgba(255, 255, 255, 1);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.12);
+}
+
+body.light-theme .logo-text h1 {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .feed-status {
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+body.light-theme .modal-footer {
+    background-color: rgba(15, 23, 42, 0.02);
+}
+
+body.light-theme .modal-overlay {
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+body.light-theme .close-modal-btn:hover {
+    background-color: rgba(15, 23, 42, 0.05);
+}
+
+body.light-theme .clear-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Panel Footer for Export button */
+.panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.panel-footer .stats-summary {
+    margin-bottom: 0;
+}
+
+.btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+}
+

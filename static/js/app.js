@@ -10,12 +10,14 @@ const state = {
 // UI Selectors
 const elements = {
     refreshBtn: document.getElementById('refresh-btn'),
+    themeToggle: document.getElementById('theme-toggle'),
     feedStatusText: document.querySelector('#feed-status .status-text'),
     feedStatusIndicator: document.querySelector('#feed-status .status-indicator'),
     searchInput: document.getElementById('search-input'),
     clearSearchBtn: document.getElementById('clear-search-btn'),
     filterChips: document.querySelectorAll('.filter-chips .chip'),
     statsSummary: document.getElementById('stats-summary'),
+    exportCsvBtn: document.getElementById('export-csv-btn'),
     visibleCount: document.getElementById('visible-count'),
     totalCount: document.getElementById('total-count'),
     timeline: document.getElementById('releases-timeline'),
@@ -46,6 +48,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ~69.115
 
 // Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     setupEventListeners();
     fetchReleases();
     
@@ -58,9 +61,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Bind Event Listeners
 function setupEventListeners() {
-    // Refresh button
+    // Refresh and Theme buttons
     elements.refreshBtn.addEventListener('click', fetchReleases);
     elements.retryBtn.addEventListener('click', fetchReleases);
+    if (elements.themeToggle) {
+        elements.themeToggle.addEventListener('click', toggleTheme);
+    }
+    if (elements.exportCsvBtn) {
+        elements.exportCsvBtn.addEventListener('click', exportToCSV);
+    }
     
     // Search inputs
     elements.searchInput.addEventListener('input', handleSearchInput);
@@ -474,4 +483,82 @@ function showToast(message) {
     state.toastTimeout = setTimeout(() => {
         elements.toast.classList.add('hidden');
     }, 3000);
+}
+
+// Light/Dark Theme Toggling
+function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-theme');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+    }
+}
+
+// Export Filtered Release Notes to CSV
+function exportToCSV() {
+    const filteredReleases = [];
+    
+    state.releases.forEach(release => {
+        const updates = release.updates.filter(update => {
+            // Apply chip filter
+            if (state.activeFilter !== 'all' && update.type.toLowerCase() !== state.activeFilter.toLowerCase()) {
+                return false;
+            }
+            // Apply search filter
+            if (state.searchQuery) {
+                const typeMatches = update.type.toLowerCase().includes(state.searchQuery);
+                const contentMatches = update.content_text.toLowerCase().includes(state.searchQuery);
+                const dateMatches = release.date.toLowerCase().includes(state.searchQuery);
+                if (!typeMatches && !contentMatches && !dateMatches) return false;
+            }
+            return true;
+        });
+        
+        updates.forEach(update => {
+            filteredReleases.push({
+                date: release.date,
+                type: update.type,
+                content: update.content_text,
+                link: release.link
+            });
+        });
+    });
+    
+    if (filteredReleases.length === 0) {
+        showToast('No releases to export!');
+        return;
+    }
+    
+    // Construct CSV String
+    const csvRows = [];
+    csvRows.push(['Date', 'Type', 'Content', 'Link'].map(h => `"${h.replace(/"/g, '""')}"`).join(','));
+    
+    filteredReleases.forEach(row => {
+        const values = [
+            row.date,
+            row.type,
+            row.content,
+            row.link
+        ];
+        csvRows.push(values.map(val => `"${(val || '').replace(/"/g, '""')}"`).join(','));
+    });
+    
+    const csvContent = csvRows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    // Download Blob
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `bigquery_releases_${state.activeFilter}_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    showToast('Exported CSV successfully!');
 }
